@@ -1,8 +1,20 @@
 # Huffman Text Compressor & Decompressor
 
-A fully functional, lossless file compressor built from scratch in **C++17** using the
-**Huffman Coding** algorithm.  
-No compression libraries used — every data structure and algorithm is implemented manually.
+A C++17 command-line tool that compresses text using Huffman coding and restores the original bytes from a binary archive. The encoder builds a frequency table and a prefix tree, then packs the resulting codes into bytes.
+
+## Quick start
+
+Run these commands in a shell with Git, GNU Make, g++ and diff. The Makefile lives inside the project directory. Create the output directory before running the sample.
+
+```bash
+git clone https://github.com/sakshambaliyan98-max/Huffman-compress.git
+cd Huffman-compress/Huffman-Compressor
+mkdir -p output
+make
+make run-test
+```
+
+Look for `PASS: files are identical`. The bundled sample produced these results.
 
 ```
 Original size    : 3 447 bytes
@@ -314,9 +326,11 @@ For the MISSISSIPPI example, decoding `0x98 0xC7 0x6E` bit by bit:
 
 ### Build
 
+Run from `Huffman-Compressor/`. Use `make clean` after testing to remove build files and sample outputs.
+
 ```bash
+mkdir -p output
 make          # builds ./huffman
-make clean    # removes obj/ and binary
 ```
 
 ### Run — interactive menu
